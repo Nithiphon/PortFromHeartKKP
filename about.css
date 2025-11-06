@@ -1,0 +1,141 @@
+/* about.css - Custom styles for About Us page */
+
+.about-section {
+    max-width: 700px;
+    margin: 60px auto;
+    background: #fff;
+    border-radius: 28px;
+    box-shadow: 0 8px 32px rgba(68,229,175,0.12);
+    padding: 44px 32px;
+}
+
+.about-title {
+    color: #273028;
+    margin-bottom: 18px;
+    font-size: 2.2em;
+    text-align: center;
+}
+
+.about-desc {
+    font-size: 1.15em;
+    color: #333;
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.about-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.about-purpose {
+    flex: 1 1 260px;
+    min-width: 220px;
+}
+
+.about-purpose h3 {
+    color: #44da5a;
+    margin-bottom: 10px;
+}
+
+.about-purpose ul {
+    margin-bottom: 24px;
+    padding-left: 18px;
+    color: #333;
+    font-size: 1.08em;
+}
+
+.about-purpose p {
+    color: #444;
+    font-size: 1em;
+    margin-bottom: 18px;
+}
+
+.about-creator {
+    flex: 1 1 220px;
+    min-width: 200px;
+    background: linear-gradient(135deg,#44e5af22,#44da5a11);
+    border-radius: 18px;
+    padding: 24px 18px;
+    box-shadow: 0 2px 12px rgba(68,229,175,0.08);
+}
+
+.about-creator-img {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.about-creator-img img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    box-shadow: 0 2px 12px #00ff26e3;
+    object-fit: cover;
+}
+
+.about-creator h3 {
+    color: #44da5a;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.about-creator p {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.about-creator .about-contact {
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.about-creator .about-contact span {
+    display: inline-block;
+    margin: 0 6px;
+}
+
+.about-creator .about-contact a {
+    color: #44da5a;
+}
+
+.about-creator .about-contact .line-id {
+    background: #44da5a;
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 8px;
+}
+
+.about-creator .about-thank {
+    color: #888;
+    font-size: 0.98em;
+    text-align: center;
+}
+
+.about-back {
+    text-align: center;
+    margin-top: 36px;
+}
+
+.about-back a {
+    display: inline-block;
+    padding: 12px 32px;
+    background: linear-gradient(45deg,#44da5a,#44e5af);
+    color: #fff;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 2px 12px #44da5a33;
+}
+
+@media (max-width: 700px) {
+    .about-section {
+        padding: 24px 8px;
+    }
+    .about-flex {
+        flex-direction: column;
+        gap: 18px;
+    }
+}

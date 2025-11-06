@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio KKP - รวมตัวอย่าง Portfolio ศิษย์เก่า</title>
+    <meta name="description" content="เว็บไซต์รวบรวมตัวอย่าง Portfolio จากศิษย์เก่าโรงเรียนกุดข้าวปุ้นวิทยา">
+    <link rel="icon" type="image" href="img/ChatGPT Image 21 ก.ค. 2568 00_09_22.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- ใส่ใน <head> ของ HTML -->
+        <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+        <script>
+          // Config จาก Environment Variables หรือใช้ค่า default
+          const firebaseConfig = {
+                apiKey: "AIzaSyBrskJH1dlaQXN6ZpG3AMLHCsdL-oMI95w",
+                authDomain: "portfoliokkp-11f6b.firebaseapp.com",
+                projectId: "portfoliokkp-11f6b",
+                storageBucket: "portfoliokkp-11f6b.firebasestorage.app",
+                messagingSenderId: "1025499986201",
+                appId: "1:1025499986201:web:202e751e6f246f05cded88",
+                measurementId: "G-N78133FMFH"
+                };
+
+          // Initialize Firebase with error handling
+          try {
+            firebase.initializeApp(firebaseConfig);
+            const db = firebase.firestore();
+            window.db = db; // Make db globally available
+          } catch (error) {
+            console.error('Firebase initialization failed:', error);
+            // Show user-friendly error message
+            document.addEventListener('DOMContentLoaded', function() {
+              const container = document.querySelector('.container');
+              if (container) {
+                container.innerHTML = `
+                  <div style="text-align: center; padding: 50px; color: #e53e3e;">
+                    <h2>⚠️ เกิดข้อผิดพลาดในการเชื่อมต่อ</h2>
+                    <p>กรุณาลองใหม่อีกครั้งในภายหลัง</p>
+                    <button onclick="location.reload()" style="padding: 10px 20px; background: #44da5a; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                      ลองใหม่
+                    </button>
+                  </div>
+                `;
+              }
+            });
+          }
+        </script>
+
+    
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="img/517461209_1894683467974435_7734418753704190647_n-removebg-preview.png" alt="Logo" class="logo">
+                <h1 class="nav-title">Portfolio for the Next Generation</h1>
+            </div>
+            <div class="nav-links">
+                <a href="#hero" class="nav-link">หน้าแรก</a>
+                <a href="#portfolios" class="nav-link">Portfolio</a>
+                <a href="#about" class="nav-link">เกี่ยวกับเรา</a>
+                <a href="#footer" class="nav-link">ติดต่อ</a>
+            </div>
+            
+            <!-- Hamburger Menu Button -->
+            <button class="hamburger" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Sidebar -->
+    <div class="hamburger-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#hero" onclick="closeMobileMenu()">หน้าแรก</a></li>
+            <li><a href="#portfolios" onclick="closeMobileMenu()">Portfolio</a></li>
+            <li><a href="#about" onclick="closeMobileMenu()">เกี่ยวกับเรา</a></li>
+            <li><a href="#contact" onclick="closeMobileMenu()">ติดต่อ</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Portfolio for the Next Generation</h1>
+                <p class="hero-subtitle">แหล่งรวมตัวอย่าง Portfolio จากศิษย์เก่าโรงเรียนกุดข้าวปุ้นวิทยา</p>
+                <p class="hero-description">เป็นแนวทางให้รุ่นน้องในการสร้าง Portfolio ที่มีคุณภาพและโดดเด่น
+                    ตัวอย่าง portfolio ทั้้งหมดจะถูกเพิ่มข้อมูลจากรุ่นพี่ที่้ขามาเพิ่มข้อมูลให้ ดังนั้นจำนวนPortfolioทั้งหมดจึงจะมีจำนวนตามจำนวนของรุ่นพี่ที่เขามากรอกข้อมูล
+                </p>
+
+                <button class="cta-button" onclick="openModal()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="10" y1="5" x2="10" y2="15"></line>
+                        <line x1="5" y1="10" x2="15" y2="10"></line>
+                    </svg>
+                    แชร์ Portfolio ของคุณ
+                </button>
+            </div>
+            <div class="hero-image">
+                <div class="portfolio-showcase">
+                    <div class="showcase-card active">
+                        <img src="img/ดีไซน์ที่ยังไม่ได้ตั้งชื่อ (1).png" alt="Portfolio Example 1">
+                    </div>
+                    <div class="showcase-card">
+                        <img src="img/สกรีนช็อต_15-9-2025_133433_www.canva.com.jpeg" alt="Portfolio Example 2">
+                    </div>
+                    <div class="showcase-card">
+                        <img src="img/สกรีนช็อต_15-9-2025_133356_www.canva.com.jpeg" alt="Portfolio Example 3">
+                    </div>
+                    
+                    <!-- Navigation Dots -->
+                    <div class="showcase-dots">
+                        <span class="dot active" onclick="currentSlide(1)"></span>
+                        <span class="dot" onclick="currentSlide(2)"></span>
+                        <span class="dot" onclick="currentSlide(3)"></span>
+                    </div>
+                    
+                    <!-- Navigation Arrows -->
+                    <button class="showcase-prev" onclick="changeSlide(-1)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    <button class="showcase-next" onclick="changeSlide(1)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolios" class="activities-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">ตัวอย่าง Portfolio ทั้งหมด</h2>
+                <p class="section-subtitle">ชม Portfolio ของศิษย์เก่าที่น่าสนใจ</p>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="filter-controls">
+                <div class="search-box">
+                    <input type="text" 
+                           id="searchInput" 
+                           list="facultyList"
+                           placeholder="พิมพ์เพื่อค้นหาคณะ..." 
+                           class="search-input">
+                    
+                    <div class="search-loading">
+                        <div class="loading-spinner"></div>
+                        <span>กำลังค้นหา...</span>
+                    </div>
+                    <datalist id="facultyList">
+                        <option value="คณะบริหารธุระกิจ">
+                        <option value="คณะเศรษฐศาสตร์">
+                        <option value="คณะบัญชี">
+                        <option value="คณะวิศวกรรมศาสตร์">
+                        <option value="คณะนิติศาสตร์">
+                        <option value="คณะนิเทศศาสตร์">
+                        <option value="คณะอักษรศาสตร์">
+                        <option value="คณะดุริยางค์-นาฏศิลป์">
+                        <option value="คณะจิตวิทยา">
+                        <option value="คณะแพทยศาสตร์">
+                        <option value="คณะทันตแพทยศาสตร์">
+                        <option value="คณะสัตวแพทยศาสตร์">
+                        <option value="คณะเภสัชศาสตร์">
+                        <option value="คณะพยาบาล">
+                        <option value="คณะวิทยาศาสตร์การกีฬา">
+                        <option value="คณะสหเวชศาสตร์">
+                        <option value="คณะการท่องเที่ยวและการโรงแรม">
+                        <option value="คณะเทคโนโลยีสารสนเทศ">
+                        <option value="คณะสถาปัตยกรรมศาสตร์">
+                        <option value="คณะศิลปกรรมศาสตร์">
+                        <option value="คณะครุศาสตร์">
+                        <option value="คณะรัฐศาสตร์">
+                        <option value="คณะวิทยาศาสตร์">
+                        <option value="คณะมนุษยศาสตร์">
+                    </datalist>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div id="portfolioGrid" class="portfolio-grid">
+                <div class="empty-state">
+                    <h3>ยังไม่มีข้อมูลนักศึกษา</h3>
+                    <p>เป็นคนแรกที่แบ่งปันข้อมูลของคุณกับทุกคน</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="portfolioModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 class="modal-title">แชร์ Portfolio ของคุณ</h2>
+            <div class="warning-box">
+                <div class="warning-icon">⚠️</div>
+                <div>
+                    <h3>คำเตือนด้านความปลอดภัย</h3>
+                    <p>กรุณาตรวจสอบและลบข้อมูลส่วนตัวที่ละเอียดอ่อนออกจาก Portfolio ก่อนแชร์</p>
+                </div>
+            </div>
+            <form id="portfolioForm">
+                <div class="form-group">
+                    <label for="fullName">ชื่อ-นามสกุล *</label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="เช่น นายแคนคนวยคงรวย คงทวยแทน">
+                </div>
+
+                <div class="form-group">
+                    <label for="nickname">ชื่อเล่น *</label>
+                    <input type="text" id="nickname" name="nickname" required placeholder="เช่น โชค">
+                </div>
+
+                <div class="form-group">
+                    <label for="graduationYear">ปีที่จบการศึกษา(พ.ศ)*</label>
+                    <input type="number" id="graduationYear" name="graduationYear" required min="2000" max="10000" placeholder="2550">
+                </div>
+
+                <div class="form-group">
+                    <label for="coverprom">หน้าปกPortfolio</label>
+                    <input type="file" id="imageInput" name="coverprom" accept="image/*">
+                    <small style="color: #666; font-size: 0.9em;">แนะนำขนาดไม่เกิน 800KB เพื่อการโหลดที่เร็ว</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="Kananame">คณะ *</label>
+                    
+                    <select class="Kananame" id="Kananame"  name = "Kananame">
+                        <option value="คณะบริหารธุระกิจ">คณะบริหารธุระกิจ</option>
+                        <option value="คณะเศรษฐศาสตร์">คณะเศรษฐศาสตร์</option>
+                        <option value="คณะบัญชี">คณะบัญชี</option>
+                        <option value="คณะวิศวกรรมศาสตร์">คณะวิศวกรรมศาสตร์</option>
+                        <option value="คณะนิติศาสตร์">คณะนิติศาสตร์</option>
+                        <option value="คณะนิเทศศาสตร์">คณะนิเทศศาสตร์</option>
+                        <option value="คณะอักษรศาสตร์">คณะอักษรศาสตร์</option>
+                        <option value="คณะดุริยางค์-นาฏศิลป์">คณะดุริยางค์-นาฏศิลป์</option>
+                        <option value="คณะธุรกิจการบิน">คณะธุรกิจการบิน</option>
+                        <option value="คณะจิตวิทยา">คณะจิตวิทยา</option>
+                        <option value="คณะแพทยศาสตร์">คณะแพทยศาสตร์</option>
+                        <option value="คณะทันตแพทยศาสตร์">คณะทันตแพทยศาสตร์</option>
+                        <option value="คณะสัตวแพทยศาสตร์">คณะสัตวแพทยศาสตร์</option>
+                        <option value="คณะเภสัชศาสตร์">คณะเภสัชศาสตร์</option>
+                        <option value="คณะพยาบาล">คณะพยาบาล</option>
+                        <option value="คณะวิทยาศาสตร์การกีฬา">คณะวิทยาศาสตร์การกีฬา</option>
+                        <option value="คณะสหเวชศาสตร์">คณะสหเวชศาสตร์</option>
+                        <option value="คณะการท่องเที่ยวและการโรงแรม">คณะการท่องเที่ยวและการโรงแรม</option>
+                        <option value="คณะเทคโนโลยีสารสนเทศ">คณะเทคโนโลยีสารสนเทศ</option>
+                        <option value="คณะสถาปัตยกรรมศาสตร์">คณะสถาปัตยกรรมศาสตร์</option>
+                        <option value="คณะศิลปกรรมศาสตร์">คณะศิลปกรรมศาสตร์</option>
+                        <option value="คณะครุศาสตร์">คณะครุศาสตร์</option>
+                        <option value="คณะรัฐศาสตร์">คณะรัฐศาสตร์</option>
+                        <option value="คณะวิทยาศาสตร์">คณะวิทยาศาสตร์</option>
+                        <option value="คณะมนุษยศาสตร์">คณะมนุษยศาสตร์</option>
+                    </select>
+                    
+                </div>
+
+                <div class="form-group">
+                    <label for="Sakaname">สาขา *</label>
+                    <input type="text" id="Sakaname" name="Sakaname" required placeholder="เช่น วิศวกรรมโยธา">
+                </div>
+
+                <div class="form-group">
+                    <label for="university">มหาวิทยาลัย *</label>
+                    <input type="text" id="university" name="university" required placeholder="เช่น มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี">
+                </div>
+
+                <div class="form-group">
+                    <label for="portfolioLink">ลิงค์ Portfolio *</label>
+                    <input type="url" id="portfolioLink" name="portfolioLink" required placeholder="เช่น https://www.canva.com">
+                </div>
+
+                <button type="submit" class="submit-btn">เพิ่มข้อมูล</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-text">
+                <h2>เกี่ยวกับเรา</h2>
+                <p>เว็บไซต์ Portfolio for the Next Generation เป็นแหล่งรวบรวมตัวอย่าง Portfolio 
+                    จากศิษย์เก่าโรงเรียนกุดข้าวปุ้นวิทยา เว็บไซต์นี้ถูกสร้างขึ้นมาเพื่อเป็นแนวทาง
+                    ให้รุ่นน้องในการสร้าง Portfolio ของตนเอง</p>
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">🎓</div>
+                        <div class="feature-text">
+                            <h4>ตัวอย่าง Portfolio หลากหลาย</h4>
+                            <p>รวบรวม Portfolio จากศิษย์เก่าที่เข้าศึกษาในคณะต่างๆ</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">💡</div>
+                        <div class="feature-text">
+                            <h4>แนวทางการสร้าง Portfolio</h4>
+                            <p>เป็นแนวทางให้รุ่นน้องในการสร้าง Portfolio ที่มีคุณภาพ</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🤝</div>
+                        <div class="feature-text">
+                            <h4>การแบ่งปันความรู้</h4>
+                            <p>ศิษย์เก่าแบ่งปันประสบการณ์และความรู้ผ่าน Portfolio</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ติดต่อเรา</h3>
+                    <p>📞 045 959 765</p>
+                    <p>✉️ tsackkp1@gmail.com</p>
+                    <p>240 หมู่ 1, Ubon Ratchathani, Thailand, Ubon Ratchathani</p>
+                </div>
+                <div class="footer-section">
+                    <h3>ลิงก์ด่วน</h3>
+                    <ul>
+                        <li><a href="#hero">หน้าแรก</a></li>
+                        <li><a href="#portfolios">Portfolio</a></li>
+                        <li><a href="#about">เกี่ยวกับเรา</a></li>
+                        <li><a href="#contact">ติดต่อ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>ติดตามเรา</h3>
+                    <div class="social-links">
+                        <a href="https://web.facebook.com/profile.php?id=100057212599778" class="social-link">Facebook</a>
+                        <a href="#" class="social-link">Instagram</a>
+                        <a href="#" class="social-link">LINE</a>
+                        <a href="https://my-portfolio-3e064.web.app/" class="social-link">นักพัฒนา</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 โรงเรียนกุดข้าวปุ้นวิทยา. สงวนลิขสิทธิ์.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <div id="toast"></div>
+</body>
+</html>
